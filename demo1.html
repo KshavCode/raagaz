@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raagaz — Music &amp; Instruments Through Easy Theory</title>
+  <title>Raagaz Studio — Music &amp; Instruments Through Easy Theory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -97,9 +97,8 @@
       color: var(--ink);
     }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      padding: 0px 5px 0px 5px;
+      border-radius: 5px;
       background: var(--accent);
       color: #fff;
       display: grid;
@@ -569,13 +568,15 @@
   <header class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand" onclick="switchRoute('public')">
-        <div class="brand-mark">R</div>
-        <span class="brand-name">Raagaz</span>
+        <div class="brand-mark">Raagaz</div>
+        <span class="brand-name">Studio</span>
       </a>
       <nav class="nav-links" id="public-nav">
         <a href="#exams">Exam Prep</a>
         <a href="#sheets">Note Sheets</a>
+        <a href="#faq">FAQs</a>
         <a href="#gallery">Gallery</a>
+        <a href="/about.html">About</a>
       </nav>
       <div style="display:flex; gap:10px;">
         <a href="#demo" class="btn btn-primary btn-sm" onclick="switchRoute('public')">Book Free Demo</a>
@@ -720,7 +721,9 @@
               <div class="form-group">
                 <label>Learning Goal</label>
                 <select id="lead-goal" class="form-control">
-                  <option value="Theory">Theory</option>
+                  <option value="Beginner Level">Beginner Level</option>
+                  <option value="Intermediate Level">Intermediate Level</option>
+                  <option value="Advanced Level">Advanced Level</option>
                   <option value="Trinity Grade Exam">Trinity Grade Exam</option>
                   <option value="Rockschool Grade Exam">Rockschool Grade Exam</option>
                 </select>
@@ -908,7 +911,7 @@
 
   <footer>
     <div class="container footer-flex">
-      <div><strong>Raagaz Music Academy by </strong>Anurag</div>
+      <div><strong>Raagaz Studio by </strong>Anurag</div>
     </div>
   </footer>
 
@@ -1061,7 +1064,7 @@
     }
 
     function triggerDummyPdfDownload(sheet) {
-      const content = `RAAGAZ MUSIC ACADEMY — EASY THEORY NOTE SHEET\n\nTitle: ${sheet.title}\nInstrument: ${sheet.inst}\nNotes: ${sheet.level}\nFile: ${sheet.fileName}\n\n[In production, this downloads your signed private PDF from cloud storage.]`;
+      const content = `RAAGAZ STUDIO — EASY THEORY NOTE SHEET\n\nTitle: ${sheet.title}\nInstrument: ${sheet.inst}\nNotes: ${sheet.level}\nFile: ${sheet.fileName}\n\n[In production, this downloads your signed private PDF from cloud storage.]`;
       const blob = new Blob([content], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
