@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raagaz — Music &amp; Instruments Through Easy Theory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F2EDE4;
+      --ink: #18181B;
+      --muted: #52525B;
+      --accent: #C85A32;
+      --accent-dark: #A64420;
+      --gold: #D99B26;
+      --border: #E4DFD7;
+      --success: #15803D;
+      --radius: 14px;
+      --shadow: 0 10px 30px -10px rgba(24, 24, 27, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    /* Prototype Route Switcher Banner */
+    .proto-bar {
+      background: #18181B;
+      color: #F4F4F5;
+      font-size: 13px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .proto-bar span { color: #A1A1AA; }
+    .proto-bar strong { color: #FBBF24; }
+    .route-pills { display: flex; gap: 8px; }
+    .route-btn {
+      background: #27272A;
+      color: #fff;
+      border: 1px solid #3F3F46;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .route-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Navbar */
+    header.navbar {
+      background: rgba(250, 248, 245, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 37px;
+      z-index: 900;
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Instrument Serif', serif;
+      font-size: 24px;
+    }
+    .brand-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { opacity: 0.9; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    /* Containers */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--surface-alt);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-head { max-width: 640px; margin-bottom: 44px; }
+    .section-head h2 { font-size: clamp(34px, 4vw, 48px); margin-bottom: 12px; }
+    .section-head p { color: var(--muted); font-size: 16px; }
+
+    /* Hero */
+    .hero { padding: 64px 0 80px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 5.5vw, 68px);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero p.lead {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+    .trust-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .trust-row strong { color: var(--ink); display: block; font-size: 15px; }
+
+    /* Interactive Theory Card in Hero */
+    .theory-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .theory-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .chord-tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+    .chord-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chord-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .piano-keys {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin: 18px 0;
+    }
+    .key {
+      height: 92px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+    .key.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .formula-pill {
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Easy Theory Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .pillar-num {
+      font-family: 'Instrument Serif', serif;
+      font-size: 32px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 26px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    /* Certifications Banner */
+    .cert-section {
+      background: #18181B;
+      color: #FAF8F5;
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .cert-section h2 { font-size: clamp(32px, 3.8vw, 44px); margin-bottom: 14px; }
+    .cert-section p { color: #D4D4D8; font-size: 15px; margin-bottom: 20px; }
+    .cert-badges { display: grid; gap: 14px; }
+    .cert-card {
+      background: #27272A;
+      border: 1px solid #3F3F46;
+      padding: 18px 20px;
+      border-radius: 14px;
+    }
+    .cert-card strong { color: #FBBF24; font-size: 15px; display: block; margin-bottom: 4px; }
+    .cert-card span { font-size: 13px; color: #D4D4D8; }
+
+    /* PDF Sheet Store */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .filter-pills { display: flex; gap: 8px; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+    .sheet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .sheet-preview {
+      height: 150px;
+      background: linear-gradient(135deg, #F2EDE4 0%, #E7DEC8 100%);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .staff-lines {
+      opacity: 0.25;
+      font-family: monospace;
+      font-size: 11px;
+      line-height: 1.3;
+      user-select: none;
+    }
+    .inst-tag {
+      align-self: flex-start;
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .sheet-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .sheet-title { font-family: 'Instrument Serif', serif; font-size: 24px; margin-bottom: 6px; }
+    .sheet-meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-size: 18px; font-weight: 700; }
+    .price.free { color: var(--success); }
+
+    /* Media Gallery */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .media-thumb {
+      height: 200px;
+      background: #27272A;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background-size: cover;
+      background-position: center;
+    }
+    .play-badge {
+      background: rgba(24, 24, 27, 0.85);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .media-info { padding: 18px; }
+    .media-info h4 { font-size: 16px; margin-bottom: 4px; }
+    .media-info p { font-size: 13px; color: var(--muted); }
+
+    /* Demo Booking Section */
+    .demo-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg);
+    }
+    .form-control:focus { outline: 2px solid var(--accent); border-color: transparent; background: #fff; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* ADMIN VIEW STYLES */
+    #admin-view { display: none; padding: 40px 0 80px; }
+    .admin-login-box {
+      max-width: 400px;
+      margin: 60px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .admin-tab {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .admin-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.6);
+      display: none;
+      place-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+    .modal-card {
+      background: var(--surface);
+      max-width: 420px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .upi-box {
+      background: var(--surface-alt);
+      padding: 14px;
+      border-radius: 10px;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .pillars-grid, .cert-section, .demo-wrap, .admin-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      header.navbar { top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Prototype Route Switcher -->
+  <div class="proto-bar">
+    <div></div>
+    <div class="route-pills">
+      <button class="route-btn active" id="btn-public-route" onclick="switchRoute('public')">Visitor Site (/)</button>
+      <button class="route-btn" id="btn-admin-route" onclick="switchRoute('admin')">Admin Panel (/admin)</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand" onclick="switchRoute('public')">
+        <div class="brand-mark">R</div>
+        <span class="brand-name">Raagaz</span>
+      </a>
+      <nav class="nav-links" id="public-nav">
+        <a href="#exams">Exam Prep</a>
+        <a href="#sheets">Note Sheets</a>
+        <a href="#gallery">Gallery</a>
+      </nav>
+      <div style="display:flex; gap:10px;">
+        <a href="#demo" class="btn btn-primary btn-sm" onclick="switchRoute('public')">Book Free Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VISITOR VIEW (/) ==================== -->
+  <main id="public-view">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Play real music fast with <em>Easy Theory.</em></h1>
+          <p class="lead">We break down piano and guitar into simple patterns that guide you from your very first chord to Trinity &amp; Rockschool grade certifications.</p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">Book a Free 1-on-1 Demo Class</a>
+            <a href="#sheets" class="btn btn-outline">Browse PDF Note Sheets</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Easy Theory Method -->
+    <section id="method" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Music theory shouldn't feel like rocket science.</h2>
+          <p>Traditional lessons drown beginners in rules before they play a single song. We reverse the order.</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="card">
+            <div class="pillar-num">01.</div>
+            <h3>Visual Pattern Mapping</h3>
+            <p>Understand scales, intervals, and chord progressions visually on keys and fretboards in minutes!</p>
+          </div>
+          <div class="card">
+            <div class="pillar-num">02.</div>
+            <h3>Song First Application</h3>
+            <p>Every theory concept is immediately paired with a recognizable melody.</p>
+          </div>
+          <div class="card">
+            <div class="pillar-num">03.</div>
+            <h3>Structured Exam Pathway</h3>
+            <p>Once your foundation clicks, transition smoothly into ear training, and technical work for international certifications.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trinity & Rockschool Section -->
+    <section id="exams">
+      <div class="container">
+        <div class="cert-section">
+          <div>
+            <span class="badge" style="background:#27272A; color:#FBBF24;">Global Accreditation Prep</span>
+            <h2>Structured Coaching for Trinity &amp; Rockschool Certifications</h2>
+            <p>Whether you want to build a rock solid hobby or earn globally recognized music grade certificates, Raagaz prepares you step by step for practical and theory assessments.</p>
+            <a href="#demo" class="btn btn-primary">Assess Your Current Grade in a Demo</a>
+          </div>
+          <div class="cert-badges">
+            <div class="cert-card">
+              <strong>Trinity College London</strong>
+              <span>Classical &amp; Contemporary Piano, Acoustic Guitar and Music Theory grade exam preparation with mock assessments.</span>
+            </div>
+            <div class="cert-card">
+              <strong>Rockschool Exam</strong>
+              <span>Modern band &amp; contemporary syllabus prep—learn iconic riffs, improvisation, and rhythm alongside certified grade pieces.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paid PDF Note Sheets Store -->
+    <section id="sheets">
+      <div class="container">
+        <div class="filter-bar">
+          <div>
+            <span class="badge">Digital Sheet Library</span>
+            <h2 style="font-size:40px;">Available Note Sheets</h2>
+          </div>
+          <div class="filter-pills">
+            <button class="filter-btn active" onclick="filterSheets('ALL', this)">All Sheets</button>
+            <button class="filter-btn" onclick="filterSheets('Piano', this)">Piano</button>
+            <button class="filter-btn" onclick="filterSheets('Guitar', this)">Guitar</button>
+          </div>
+        </div>
+
+        <div class="sheets-grid" id="sheets-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos & Images Gallery -->
+    <section id="gallery" style="background:var(--surface-alt);">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge">Inside Raagaz</span>
+          <h2>Student Sessions, Breakdowns &amp; Studio</h2>
+          <p>Watch how we simplify complex songs and see our learners in action.</p>
+        </div>
+        <div class="media-grid" id="media-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Class Registration -->
+    <section id="demo">
+      <div class="container">
+        <div class="demo-wrap">
+          <div>
+            <h2 style="font-size:42px; margin-bottom:14px;">Book Your Free Demo Class</h2>
+            <p style="color:var(--muted); margin-bottom:24px;">Meet a Raagaz mentor 1-on-1. We will evaluate your musical ear, show you our framework live, and map out a personalized learning plan.</p>
+            <ul style="list-style:none; display:grid; gap:12px; font-size:14px;">
+              <li>✓ <strong>No prior musical knowledge required</strong></li>
+              <li>✓ <strong>Instrument guidance</strong> (Piano / Keyboard or Acoustic / Electric Guitar)</li>
+              <li>✓ <strong>Roadmap for Trinity / Rockschool exams</strong> if you want certification</li>
+            </ul>
+          </div>
+
+          <form id="demo-form" onsubmit="submitDemoForm(event)">
+            <div class="form-group">
+              <label>Student / Parent Full Name *</label>
+              <input type="text" id="lead-name" class="form-control" placeholder="e.g., Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp / Mobile Number *</label>
+              <input type="tel" id="lead-phone" class="form-control" placeholder="e.g., 9876543210" pattern="[0-9]{10}" title="Enter a valid 10-digit mobile number" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Preferred Instrument *</label>
+                <select id="lead-instrument" class="form-control">
+                  <option value="Piano / Keyboard">Piano / Keyboard</option>
+                  <option value="Guitar">Guitar</option>
+                  <option value="Music Theory Only">Music Theory Only</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Learning Goal</label>
+                <select id="lead-goal" class="form-control">
+                  <option value="Theory">Theory</option>
+                  <option value="Trinity Grade Exam">Trinity Grade Exam</option>
+                  <option value="Rockschool Grade Exam">Rockschool Grade Exam</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Confirm Free Demo Registration</button>
+            <p id="demo-success-msg" style="display:none; margin-top:14px; color:var(--success); font-size:14px; font-weight:600;">
+              ✓ Demo registered! Check the Admin Panel (/admin) — your lead is already visible there.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ADMIN VIEW (/admin) ==================== -->
+  <main id="admin-view">
+    <div class="container">
+      <!-- Login Screen -->
+      <div id="admin-login-screen" class="admin-login-box">
+        <h2 style="font-size:32px; margin-bottom:8px;">Admin Sign In</h2>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:20px;">Demo credentials pre-filled for preview</p>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label>Admin Email</label>
+            <input type="email" id="admin-email" class="form-control" value="owner@raagaz.in" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="admin-pass" class="form-control" value="raagaz2026" required />
+          </div>
+          <button type="submit" class="btn btn-dark" style="width:100%;">Unlock Dashboard</button>
+        </form>
+      </div>
+
+      <!-- Authenticated Dashboard -->
+      <div id="admin-dashboard" style="display:none;">
+        <div class="admin-header">
+          <div>
+            <span class="badge">Live Content &amp; Leads Manager</span>
+            <h1 style="font-size:38px;">Raagaz Admin Dashboard</h1>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="resetDemoData()">Reset Sample Data</button>
+            <button class="btn btn-dark btn-sm" onclick="logoutAdmin()">Logout</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('sheets', this)">1. Manage Note Sheets (PDF)</button>
+          <button class="admin-tab" onclick="switchAdminTab('leads', this)">2. Demo Class Leads (<span id="lead-count">0</span>)</button>
+          <button class="admin-tab" onclick="switchAdminTab('media', this)">3. Videos &amp; Images</button>
+        </div>
+
+        <!-- TAB 1: UPLOAD & MANAGE PDF SHEETS -->
+        <div id="tab-sheets" class="admin-grid">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Upload New Note Sheet</h3>
+            <form onsubmit="addNewSheet(event)">
+              <div class="form-group">
+                <label>Song / Lesson Title *</label>
+                <input type="text" id="new-sheet-title" class="form-control" placeholder="e.g., ABC Lesson" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Instrument *</label>
+                  <select id="new-sheet-inst" class="form-control">
+                    <option value="Piano">Piano</option>
+                    <option value="Guitar">Guitar</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Price (₹) *</label>
+                  <input type="number" id="new-sheet-price" class="form-control" min="0" value="149" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Tags</label>
+                <input type="text" id="new-sheet-level" class="form-control" placeholder="e.g., C Major Scale | Beginner" required />
+              </div>
+              <div class="form-group">
+                <label>Select PDF File *</label>
+                <input type="file" id="new-sheet-file" accept=".pdf" class="form-control" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Publish PDF to Store</button>
+            </form>
+          </div>
+
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Song Title</th>
+                  <th>Instrument</th>
+                  <th>Price</th>
+                  <th>PDF File</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-sheets-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: DEMO CLASS LEADS -->
+        <div id="tab-leads" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Phone / WhatsApp</th>
+                <th>Instrument</th>
+                <th>Exam / Goal</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="admin-leads-table"></tbody>
+          </table>
+        </div>
+
+        <!-- TAB 3: VIDEOS & IMAGES -->
+        <div id="tab-media" class="admin-grid" style="display:none;">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Post Video or Studio Photo</h3>
+            <form onsubmit="addNewMedia(event)">
+              <div class="form-group">
+                <label>Post Title *</label>
+                <input type="text" id="new-media-title" class="form-control" placeholder="e.g., 3-Minute Chord Trick on Guitar" required />
+              </div>
+              <div class="form-group">
+                <label>Media Type</label>
+                <select id="new-media-type" class="form-control">
+                  <option value="Video Lesson">Video Lesson (YouTube / Reel)</option>
+                  <option value="Studio Photo">Studio / Student Photo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Short Caption</label>
+                <input type="text" id="new-media-desc" class="form-control" placeholder="e.g., Student playing Trinity Grade 2 piece" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Publish to Gallery</button>
+            </form>
+          </div>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Type</th>
+                  <th>Caption</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-media-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Simulated Razorpay Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="badge" style="margin:0;">Razorpay Secure Checkout</span>
+        <button onclick="closeCheckout()" style="background:none; border:none; font-size:20px; cursor:pointer;">&times;</button>
+      </div>
+      <h3 id="modal-sheet-title" style="font-size:28px; margin-bottom:6px;">Song Title</h3>
+      <p id="modal-sheet-meta" style="font-size:13px; color:var(--muted);">Piano • Easy Theory Edition</p>
+      <div class="upi-box">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span>Payable Amount:</span>
+          <strong id="modal-sheet-price" style="font-size:16px;">₹149</strong>
+        </div>
+        <div style="font-size:12px; color:var(--muted);">Supports UPI (GPay, PhonePe, Paytm), Cards &amp; Netbanking. Instant signed PDF unlock upon payment.</div>
+      </div>
+      <div class="form-group">
+        <label>Your WhatsApp / Email (for PDF receipt)</label>
+        <input type="text" id="buyer-contact" class="form-control" placeholder="e.g., 9876543210" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="completeSimulatedPayment()">Pay &amp; Download PDF Now</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-flex">
+      <div><strong>Raagaz Music Academy by </strong>Anurag</div>
+    </div>
+  </footer>
+
+  <script>
+    // Default Seed Data
+    const defaultSheets = [
+      { id: 1, title: "Twinkle Twinkle Little Star", inst: "Piano", price: 0, level: "C Major", fileName: "raagaz_free_starter.pdf" },
+      { id: 2, title: "XYZZ - Simplified Melody & Chords", inst: "Piano", price: 149, level: "Beginner | Left-Hand Pattern", fileName: "a2.pdf" },
+      { id: 3, title: "ABC Strumming & Tabs", inst: "Guitar", price: 199, level: "Easy Theory • Capo 2nd Fret", fileName: "a1.pdf" },
+      { id: 4, title: "Trinity Grade 1 Cheat Sheet", inst: "Piano", price: 249, level: "Exam Prep • Rhythm & Intervals", fileName: "TG1_cheatsheet.pdf" }
+    ];
+
+    const defaultLeads = [
+      { name: "Rohan Verma", phone: "9811223344", inst: "Piano / Keyboard", goal: "Trinity Grade Exam", date: "Today, 11:20 AM" },
+      { name: "Ananya Nair", phone: "9900112233", inst: "Guitar", goal: "Beginner / Easy Theory", date: "Yesterday" }
+    ];
+
+    const defaultMedia = [
+      { id: 1, title: "How to Play Any Major Scale in 60 Seconds", type: "Video", desc: "Our signature trick explained on keyboard.", bg: "linear-gradient(135deg, #292524, #78350F)" },
+      { id: 2, title: "Rockschool Grade 3 Guitar Showcase", type: "Video", desc: "Student performance after 4 months of Easy Theory training.", bg: "linear-gradient(135deg, #1E293B, #9A3412)" },
+      { id: 3, title: "Weekend Theory & Jamming Workshop", type: "Image", desc: "Batch learners decoding song progressions.", bg: "linear-gradient(135deg, #18181B, #3F3F46)" }
+    ];
+
+    // Load from LocalStorage
+    let sheets = JSON.parse(localStorage.getItem('raagaz_sheets')) || defaultSheets;
+    let leads = JSON.parse(localStorage.getItem('raagaz_leads')) || defaultLeads;
+    let media = JSON.parse(localStorage.getItem('raagaz_media')) || defaultMedia;
+    let currentFilter = 'ALL';
+    let selectedSheet = null;
+
+    function saveData() {
+      localStorage.setItem('raagaz_sheets', JSON.stringify(sheets));
+      localStorage.setItem('raagaz_leads', JSON.stringify(leads));
+      localStorage.setItem('raagaz_media', JSON.stringify(media));
+    }
+
+    // Route Switching (/ vs /admin)
+    function switchRoute(route) {
+      const pubView = document.getElementById('public-view');
+      const admView = document.getElementById('admin-view');
+      const btnPub = document.getElementById('btn-public-route');
+      const btnAdm = document.getElementById('btn-admin-route');
+
+      if (route === 'admin') {
+        pubView.style.display = 'none';
+        admView.style.display = 'block';
+        btnAdm.classList.add('active');
+        btnPub.classList.remove('active');
+        window.location.hash = 'admin';
+        renderAdminTables();
+      } else {
+        admView.style.display = 'none';
+        pubView.style.display = 'block';
+        btnPub.classList.add('active');
+        btnAdm.classList.remove('active');
+        history.replaceState(null, '', ' ');
+        renderSheets();
+        renderMedia();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // Interactive Chord Visualizer
+    function selectChord(name, activeIndices, formula, btn) {
+      document.querySelectorAll('.chord-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const keys = document.querySelectorAll('#piano-keys .key');
+      keys.forEach((k, idx) => {
+        k.classList.toggle('active', activeIndices.includes(idx));
+      });
+      document.getElementById('chord-formula').innerHTML = `<strong>${name}:</strong> ${formula}`;
+    }
+
+    // Render Public PDF Store
+    function filterSheets(inst, btn) {
+      currentFilter = inst;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSheets();
+    }
+
+    function renderSheets() {
+      const container = document.getElementById('sheets-container');
+      const filtered = currentFilter === 'ALL' ? sheets : sheets.filter(s => s.inst === currentFilter);
+      container.innerHTML = filtered.map(sheet => `
+        <div class="sheet-card">
+          <div class="sheet-preview">
+            <span class="inst-tag">${sheet.inst} PDF</span>
+            <div class="staff-lines">
+              𝄞 -----------------------------------<br>
+              ----●-------●-----------●------------<br>
+              --------●-------●---●-------●--------<br>
+              -------------------------------------
+            </div>
+          </div>
+          <div class="sheet-body">
+            <div>
+              <h3 class="sheet-title">${sheet.title}</h3>
+              <p class="sheet-meta">${sheet.level}</p>
+            </div>
+            <div class="sheet-footer">
+              <span class="price ${sheet.price === 0 ? 'free' : ''}">${sheet.price === 0 ? 'FREE' : '₹' + sheet.price}</span>
+              <button class="btn ${sheet.price === 0 ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="openCheckout(${sheet.id})">
+                ${sheet.price === 0 ? 'Download PDF' : 'Buy PDF'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Media Gallery
+    function renderMedia() {
+      const container = document.getElementById('media-container');
+      container.innerHTML = media.map(m => `
+        <div class="media-card">
+          <div class="media-thumb" style="background:${m.bg};">
+            <div class="play-badge" onclick="alert('Previewing: ${m.title}')">${m.type === 'Video Lesson' ? '▶ Watch Clip' : '📷 View Photo'}</div>
+          </div>
+          <div class="media-info">
+            <span style="font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase;">${m.type}</span>
+            <h4>${m.title}</h4>
+            <p>${m.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Simulated Checkout & Download
+    function openCheckout(id) {
+      selectedSheet = sheets.find(s => s.id === id);
+      if (!selectedSheet) return;
+      if (selectedSheet.price === 0) {
+        triggerDummyPdfDownload(selectedSheet);
+        return;
+      }
+      document.getElementById('modal-sheet-title').textContent = selectedSheet.title;
+      document.getElementById('modal-sheet-meta').textContent = `${selectedSheet.inst} • ${selectedSheet.level}`;
+      document.getElementById('modal-sheet-price').textContent = `₹${selectedSheet.price}`;
+      document.getElementById('checkout-modal').style.display = 'grid';
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').style.display = 'none';
+    }
+
+    function completeSimulatedPayment() {
+      closeCheckout();
+      triggerDummyPdfDownload(selectedSheet);
+    }
+
+    function triggerDummyPdfDownload(sheet) {
+      const content = `RAAGAZ MUSIC ACADEMY — EASY THEORY NOTE SHEET\n\nTitle: ${sheet.title}\nInstrument: ${sheet.inst}\nNotes: ${sheet.level}\nFile: ${sheet.fileName}\n\n[In production, this downloads your signed private PDF from cloud storage.]`;
+      const blob = new Blob([content], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = sheet.fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Demo Form Submission
+    function submitDemoForm(e) {
+      e.preventDefault();
+      const newLead = {
+        name: document.getElementById('lead-name').value.trim(),
+        phone: document.getElementById('lead-phone').value.trim(),
+        inst: document.getElementById('lead-instrument').value,
+        goal: document.getElementById('lead-goal').value,
+        date: 'Just now'
+      };
+      leads.unshift(newLead);
+      saveData();
+      e.target.reset();
+      document.getElementById('demo-success-msg').style.display = 'block';
+    }
+
+    // Admin Auth & CRUD
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      document.getElementById('admin-login-screen').style.display = 'none';
+      document.getElementById('admin-dashboard').style.display = 'block';
+      renderAdminTables();
+    }
+
+    function logoutAdmin() {
+      document.getElementById('admin-dashboard').style.display = 'none';
+      document.getElementById('admin-login-screen').style.display = 'block';
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-sheets').style.display = tab === 'sheets' ? 'grid' : 'none';
+      document.getElementById('tab-leads').style.display = tab === 'leads' ? 'block' : 'none';
+      document.getElementById('tab-media').style.display = tab === 'media' ? 'grid' : 'none';
+    }
+
+    function renderAdminTables() {
+      document.getElementById('lead-count').textContent = leads.length;
+
+      document.getElementById('admin-sheets-table').innerHTML = sheets.map(s => `
+        <tr>
+          <td><strong>${s.title}</strong><br><span style="color:var(--muted); font-size:12px;">${s.level}</span></td>
+          <td>${s.inst}</td>
+          <td><strong>${s.price === 0 ? 'FREE' : '₹' + s.price}</strong></td>
+          <td>${s.fileName}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="deleteSheet(${s.id})">Delete</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-leads-table').innerHTML = leads.map(l => `
+        <tr>
+          <td><strong>${l.name}</strong></td>
+          <td><a href="tel:${l.phone}" style="color:var(--accent); font-weight:600;">${l.phone}</a></td>
+          <td>${l.inst}</td>
+          <td>${l.goal}</td>
+          <td>${l.date}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-media-table').innerHTML = media.map(m => `
+        <tr>
+          <td><strong>${m.title}</strong></td>
+          <td>${m.type}</td>
+          <td>${m.desc}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="deleteMedia(${m.id})">Remove</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function addNewSheet(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('new-sheet-file');
+      const fileName = fileInput.files[0] ? fileInput.files[0].name : 'raagaz_sheet.pdf';
+      sheets.unshift({
+        id: Date.now(),
+        title: document.getElementById('new-sheet-title').value.trim(),
+        inst: document.getElementById('new-sheet-inst').value,
+        price: Number(document.getElementById('new-sheet-price').value),
+        level: document.getElementById('new-sheet-level').value.trim(),
+        fileName
+      });
+      saveData();
+      e.target.reset();
+      renderAdminTables();
+    }
+
+    function deleteSheet(id) {
+      sheets = sheets.filter(s => s.id !== id);
+      saveData();
+      renderAdminTables();
+    }
+
+    function addNewMedia(e) {
+      e.preventDefault();
+      media.unshift({
+        id: Date.now(),
+        title: document.getElementById('new-media-title').value.trim(),
+        type: document.getElementById('new-media-type').value,
+        desc: document.getElementById('new-media-desc').value.trim(),
+        bg: "linear-gradient(135deg, #27272A, #C85A32)"
+      });
+      saveData();
+      e.target.reset();
+      renderAdminTables();
+    }
+
+    function deleteMedia(id) {
+      media = media.filter(m => m.id !== id);
+      saveData();
+      renderAdminTables();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem('raagaz_sheets');
+      localStorage.removeItem('raagaz_leads');
+      localStorage.removeItem('raagaz_media');
+      sheets = [...defaultSheets];
+      leads = [...defaultLeads];
+      media = [...defaultMedia];
+      renderAdminTables();
+    }
+
+    // Init
+    if (window.location.hash === '#admin') {
+      switchRoute('admin');
+    } else {
+      renderSheets();
+      renderMedia();
+    }
+  </script>
+</body>
+</html>
